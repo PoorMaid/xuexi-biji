@@ -107,6 +107,7 @@
             android:name=".view.gate.GateActivity"
             android:exported="true"
             android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Gate">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -119,9 +120,8 @@
             android:exported="true"
             android:hardwareAccelerated="true"
             android:launchMode="singleTop"
-            android:theme="@style/WelcomeTheme">
-            </intent-filter>
-        </activity>
+            android:theme="@style/WelcomeTheme" />
+
         <activity android:name=".view.list.ListActivity" />
         <activity android:name=".view.fake.FakeManagerActivity" />
 

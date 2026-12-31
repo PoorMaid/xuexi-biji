@@ -158,7 +158,15 @@ body{
     <button class="btn ghost" id="cancel">取消</button>
     <button class="btn main" id="ok">兑换</button>
   </div>
-  <div class="trace" id="trace"></div>
+</div>
+
+<div class="sheet" id="dsheet">
+  <h3>运行记录</h3>
+  <p>上次启动的信息，长按可以选中复制</p>
+  <div class="trace on" id="trace"></div>
+  <div class="btns">
+    <button class="btn ghost" id="dclose">关闭</button>
+  </div>
 </div>
 
 <div class="fade" id="fade"></div>
@@ -200,6 +208,7 @@ body{
   function closeSheet(){
     document.getElementById('mask').className = 'mask';
     document.getElementById('sheet').className = 'sheet';
+    document.getElementById('dsheet').className = 'sheet';
   }
 
   function openTrace(){
@@ -207,9 +216,9 @@ body{
     var info = '';
     try { info = bridge ? bridge.crashInfo() : ''; } catch(e){ info = ''; }
     t.textContent = info || '没有异常记录';
-    t.className = 'trace on';
+    closeSheet();
     document.getElementById('mask').className = 'mask on';
-    document.getElementById('sheet').className = 'sheet on';
+    document.getElementById('dsheet').className = 'sheet on';
   }
 
   function hit(){
@@ -221,6 +230,10 @@ body{
   document.getElementById('hd').addEventListener('click', hit);
   document.getElementById('dot').addEventListener('click', openSheet);
   document.getElementById('cancel').addEventListener('click', closeSheet);
+  document.getElementById('dclose').addEventListener('click', function(){
+    document.getElementById('mask').className = 'mask';
+    document.getElementById('dsheet').className = 'sheet';
+  });
   document.getElementById('mask').addEventListener('click', closeSheet);
 
   document.getElementById('ok').addEventListener('click', function(){
