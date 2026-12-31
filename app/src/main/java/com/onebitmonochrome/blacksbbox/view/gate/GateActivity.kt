@@ -19,7 +19,7 @@ class GateActivity : AppCompatActivity() {
 
     private val unlockCode = "918"
 
-    private var pendingReport = 
+    private var pendingReport: String = ""
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -91,7 +91,7 @@ class GateActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        if (webView.canGoBack()) {
+        if (::webView.isInitialized && webView.canGoBack()) {
             webView.goBack()
         } else {
             super.onBackPressed()
@@ -100,6 +100,9 @@ class GateActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         runCatching {
+            if (!::webView.isInitialized) {
+                return@runCatching
+            }
             webView.removeJavascriptInterface("AndroidGate")
             webView.loadUrl("about:blank")
             webView.destroy()
