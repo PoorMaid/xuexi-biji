@@ -19,6 +19,8 @@ class GateActivity : AppCompatActivity() {
 
     private val unlockCode = "918"
 
+    private var pendingReport = 
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +54,8 @@ class GateActivity : AppCompatActivity() {
         }
 
         setContentView(webView)
+        pendingReport = CrashGuard.sessionReport(this)
+        CrashGuard.stage(this, "gate")
         webView.loadUrl("file:///android_asset/gate/index.html")
     }
 
@@ -72,12 +76,12 @@ class GateActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun hasCrash(): Boolean {
-            return CrashGuard.lastReport(this@GateActivity).isNotEmpty()
+            return pendingReport.isNotEmpty()
         }
 
         @JavascriptInterface
         fun crashInfo(): String {
-            return CrashGuard.lastReport(this@GateActivity)
+            return pendingReport
         }
 
         @JavascriptInterface

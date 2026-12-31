@@ -42,6 +42,7 @@ class App : Application() {
             }
 
             mContext = base!!
+            CrashGuard.stage(this, "app-attach")
 
             try {
                 AppManager.doAttachBaseContext(base)

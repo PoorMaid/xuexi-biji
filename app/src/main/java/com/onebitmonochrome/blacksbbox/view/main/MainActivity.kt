@@ -81,6 +81,7 @@ class MainActivity : LoadingActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
             super.onCreate(savedInstanceState)
+            com.onebitmonochrome.blacksbbox.core.CrashGuard.stage(this, "main-start")
             val restoredUserId = savedInstanceState
                     ?.takeIf { it.containsKey(STATE_CURRENT_USER_ID) }
                     ?.getInt(STATE_CURRENT_USER_ID)
@@ -111,6 +112,8 @@ class MainActivity : LoadingActivity() {
             } catch (e: Exception) {
                 Log.e(TAG, "Error in onAfterMainActivityOnCreate: ${e.message}")
             }
+
+            com.onebitmonochrome.blacksbbox.core.CrashGuard.stage(this, "main-ok")
         } catch (e: Exception) {
             Log.e(TAG, "Critical error in onCreate: ${e.message}")
             

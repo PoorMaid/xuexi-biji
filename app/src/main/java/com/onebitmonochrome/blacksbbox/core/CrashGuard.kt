@@ -12,6 +12,8 @@ object CrashGuard {
 
     private const val FILE_NAME = "crash_last.txt"
 
+    private const val STAGE_FILE = "stage_last.txt"
+
     @Volatile
     private var installed = false
 
@@ -46,7 +48,32 @@ object CrashGuard {
     }
 
     fun clear(context: Context) {
-        runCatching { File(context.applicationContext.filesDir, FILE_NAME).delete() }
+        runCatching {
+            File(context.applicationContext.filesDir, FILE_NAME).delete()
+            File(context.applicationContext.filesDir, STAGE_FILE).delete()
+        }
+    }
+
+    fun stage(context: Context, name: String) {
+        runCatching { File(context.applicationContext.filesDir, STAGE_FILE).writeText(name) }
+    }
+
+    fun sessionReport(context: Context): String {
+        val crash = lastReport(context)
+        if (crash.isNotEmpty()) {
+            return "【上次运行异常】\n" + crash
+        }
+        val stage = runCatching {
+            File(context.applicationContext.filesDir, STAGE_FILE).takeIf { it.exists() }?.readText()
+        }.getOrNull().orEmpty().trim()
+        if (stage == "main-start" || stage == "app-attach") {
+            return "【上次启动未完成】\n阶段: " + stage +
+                    "\n说明: 打开主界面时进程被中断，没有异常堆栈，通常是引擎初始化被系统拦截或内存不足。" +
+                    "\n系统: Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")" +
+                    "\n机型: " + Build.MANUFACTURER + " " + Build.MODEL +
+                    "\nABI: " + Build.SUPPORTED_ABIS.joinToString(",")
+        }
+        return ""
     }
 
     private fun write(context: Context, tag: String, throwable: Throwable) {
