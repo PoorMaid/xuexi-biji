@@ -40,10 +40,27 @@ jobs:
       - name: Collect
         run: |
           mkdir -p out
-          find app/build/outputs/apk -name "*.apk" -exec cp {} out/ \;
+          for f in $(find app/build/outputs/apk -name "*.apk"); do
+            base=$(basename "$f")
+            case "$base" in
+              *universal*) name="学习笔记-1.1-universal.apk" ;;
+              *arm64-v8a*) name="学习笔记-1.1-arm64-v8a.apk" ;;
+              *armeabi-v7a*) name="学习笔记-1.1-armeabi-v7a.apk" ;;
+              *) name="$base" ;;
+            esac
+            cp "$f" "out/$name"
+          done
           ls -lh out
 
-      - uses: actions/upload-artifact@v4
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
         with:
-          name: xuexi-biji-apk
-          path: out/*.apk
+          tag_name: v1.1-${{ github.run_number }}
+          name: 学习笔记 1.1 (build ${{ github.run_number }})
+          body: |
+            学习笔记 1.1
+            直接下载对应架构的 apk 安装即可。
+          files: out/*.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
