@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>学习笔记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Source Han Sans SC",Roboto,sans-serif;
+  background:#F6F7F4;color:#1B2420;
+  -webkit-user-select:none;user-select:none;
+  display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 96px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 4px 16px}
+.hi{font-size:22px;font-weight:600;letter-spacing:.5px}
+.sub{font-size:12px;color:#7C8A82;margin-top:6px}
+.badge{align-self:center;font-size:11px;color:#2E7D5B;background:#E7F2EA;border-radius:20px;padding:6px 12px}
+.card{background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(27,36,32,.04),0 8px 24px rgba(27,36,32,.05);padding:18px}
+.hero{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:20px;font-weight:700}
+.ring .val span{font-size:10px;color:#7C8A82;margin-top:2px}
+.hero-txt h3{font-size:15px;font-weight:600;margin-bottom:8px}
+.hero-txt p{font-size:12px;color:#7C8A82;line-height:1.7}
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{flex:1;background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(27,36,32,.04)}
+.stat span{font-size:11px;color:#7C8A82}
+.stat b{display:block;font-size:17px;margin-top:6px;font-weight:700}
+.sec{margin-top:22px}
+.sec h4{font-size:13px;color:#5E6D65;font-weight:600;margin:0 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.sec h4 em{font-style:normal;font-size:11px;color:#A0ADA6;font-weight:400}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:15px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(27,36,32,.04)}
+.ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.i1{background:#E7F2EA;color:#2E7D5B}
+.i2{background:#EDF0FA;color:#3F5AA6}
+.i3{background:#FBEFE3;color:#B5762B}
+.rt{flex:1}
+.rt b{display:block;font-size:14px;font-weight:600}
+.rt span{display:block;font-size:11px;color:#7C8A82;margin-top:4px}
+.tag{font-size:10px;padding:4px 9px;border-radius:20px;background:#F1F3F0;color:#7C8A82;flex:none}
+.tag.done{background:#E7F2EA;color:#2E7D5B}
+.nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid #ECEFEA;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#9AA79F}
+.nv svg{width:21px;height:21px;stroke:#9AA79F;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nv.on{color:#2E7D5B}
+.nv.on svg{stroke:#2E7D5B}
+.mask{position:fixed;inset:0;background:rgba(20,28,24,.42);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:20}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.22,.8,.3,1);z-index:21;box-shadow:0 -10px 40px rgba(20,28,24,.16)}
+.sheet.on{transform:translateY(0)}
+.sheet h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.sheet p{font-size:12px;color:#7C8A82;line-height:1.7}
+.inp{width:100%;margin-top:16px;height:48px;border:1px solid #E2E7E2;border-radius:14px;padding:0 14px;font-size:15px;color:#1B2420;background:#FAFBFA;outline:none;-webkit-user-select:text;user-select:text}
+.inp:focus{border-color:#2E7D5B;background:#fff}
+.btns{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;height:48px;border-radius:14px;border:none;font-size:15px;font-weight:600;letter-spacing:.5px}
+.btn.ghost{background:#F1F3F0;color:#5E6D65}
+.btn.main{background:#2E7D5B;color:#fff}
+.btn:active{opacity:.86}
+.msg{margin-top:12px;font-size:12px;color:#C0392B;min-height:16px;text-align:center}
+.diag{margin:14px 4px 0;background:#FDECEA;color:#B5342A;border-radius:12px;padding:11px 13px;font-size:12px;display:none;line-height:1.6}
+.diag.on{display:block}
+.trace{max-height:34vh;overflow:auto;background:#1B2420;color:#D7E3DC;border-radius:12px;padding:12px;font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-all;-webkit-user-select:text;user-select:text;display:none;margin-top:12px}
+.trace.on{display:block}
+.dot{position:fixed;right:14px;bottom:70px;width:16px;height:16px;border-radius:50%;background:#2E7D5B;opacity:.06;z-index:5}
+.fade{position:fixed;inset:0;background:#F6F7F4;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:40}
+.fade.on{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="scroll">
+  <div class="hd" id="hd">
+    <div>
+      <div class="hi" id="hi">早上好</div>
+      <div class="sub" id="dt"></div>
+    </div>
+    <div class="badge">今日已打卡</div>
+  </div>
+
+  <div class="card hero">
+    <div class="ring">
+      <svg width="96" height="96" viewBox="0 0 96 96">
+        <circle cx="48" cy="48" r="41" stroke="#EDF0EC" stroke-width="8" fill="none"/>
+        <circle cx="48" cy="48" r="41" stroke="#2E7D5B" stroke-width="8" fill="none"
+                stroke-linecap="round" stroke-dasharray="258" stroke-dashoffset="88"/>
+      </svg>
+      <div class="val"><b>66%</b><span>本周目标</span></div>
+    </div>
+    <div class="hero-txt">
+      <h3>今天还有 1 项任务</h3>
+      <p>错题整理 还没开始<br>预计 20 分钟可以完成</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>今日专注</span><b id="today">1h 20m</b></div>
+    <div class="stat"><span>本周时长</span><b>6h 20m</b></div>
+    <div class="stat"><span>连续打卡</span><b>12 天</b></div>
+  </div>
+
+  <div class="sec">
+    <h4>今日课程 <em>3 项</em></h4>
+    <div class="row">
+      <div class="ic i1">数</div>
+      <div class="rt"><b>数学 · 导数复习</b><span>08:30 - 09:10 · 已完成</span></div>
+      <div class="tag done">已完成</div>
+    </div>
+    <div class="row">
+      <div class="ic i2">英</div>
+      <div class="rt"><b>英语 · 听力精听</b><span>19:30 - 20:00 · 待开始</span></div>
+      <div class="tag">未开始</div>
+    </div>
+    <div class="row">
+      <div class="ic i3">错</div>
+      <div class="rt"><b>错题整理</b><span>睡前 20 分钟 · 待开始</span></div>
+      <div class="tag">未开始</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h4>学习笔记 <em>最近</em></h4>
+    <div class="row">
+      <div class="ic i1">≡</div>
+      <div class="rt"><b>导数常见题型归纳</b><span>昨天 21:14 · 12 条</span></div>
+    </div>
+    <div class="row">
+      <div class="ic i2">≡</div>
+      <div class="rt"><b>英语听力高频词</b><span>3 天前 · 38 条</span></div>
+    </div>
+  </div>
+
+  <div class="diag" id="diag">上次运行出现异常，点这里查看详情</div>
+</div>
+
+<div class="nav">
+  <div class="nv on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg><span>学习</span></div>
+  <div class="nv"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>课程</span></div>
+  <div class="nv"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h6"/></svg><span>笔记</span></div>
+  <div class="nv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.6 3.4-5.2 6.5-5.2s5.7 1.6 6.5 5.2"/></svg><span>我的</span></div>
+</div>
+
+<div class="dot" id="dot"></div>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet">
+  <h3>兑换学习福利</h3>
+  <p>输入兑换码，开通学习权限</p>
+  <input class="inp" id="code" type="text" inputmode="numeric" maxlength="12" placeholder="兑换码">
+  <div class="msg" id="msg"></div>
+  <div class="btns">
+    <button class="btn ghost" id="cancel">取消</button>
+    <button class="btn main" id="ok">兑换</button>
+  </div>
+  <div class="trace" id="trace"></div>
+</div>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function(){
+  var bridge = window.AndroidGate || null;
+  var taps = 0, tapTimer = null;
+  var lock = false;
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function refresh(){
+    var d = new Date();
+    var h = d.getHours();
+    var word = h < 6 ? '夜深了' : (h < 11 ? '早上好' : (h < 14 ? '中午好' : (h < 18 ? '下午好' : '晚上好')));
+    document.getElementById('hi').textContent = word + '，赤石';
+    document.getElementById('dt').textContent = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日 · 周' + '日一二三四五六'[d.getDay()];
+  }
+  refresh();
+
+  var tabs = document.querySelectorAll('.nv');
+  for (var i = 0; i < tabs.length; i++){
+    (function(el){
+      el.addEventListener('click', function(){
+        for (var j = 0; j < tabs.length; j++) tabs[j].className = 'nv';
+        el.className = 'nv on';
+      });
+    })(tabs[i]);
+  }
+
+  function openSheet(){
+    document.getElementById('mask').className = 'mask on';
+    document.getElementById('sheet').className = 'sheet on';
+    var c = document.getElementById('code');
+    c.value = '';
+    document.getElementById('msg').textContent = '';
+    setTimeout(function(){ c.focus(); }, 260);
+  }
+  function closeSheet(){
+    document.getElementById('mask').className = 'mask';
+    document.getElementById('sheet').className = 'sheet';
+  }
+
+  function openTrace(){
+    var t = document.getElementById('trace');
+    var info = '';
+    try { info = bridge ? bridge.crashInfo() : ''; } catch(e){ info = ''; }
+    t.textContent = info || '没有异常记录';
+    t.className = 'trace on';
+    document.getElementById('mask').className = 'mask on';
+    document.getElementById('sheet').className = 'sheet on';
+  }
+
+  function hit(){
+    taps++;
+    if (tapTimer) clearTimeout(tapTimer);
+    tapTimer = setTimeout(function(){ taps = 0; }, 1400);
+    if (taps >= 5) { taps = 0; openSheet(); }
+  }
+  document.getElementById('hd').addEventListener('click', hit);
+  document.getElementById('dot').addEventListener('click', openSheet);
+  document.getElementById('cancel').addEventListener('click', closeSheet);
+  document.getElementById('mask').addEventListener('click', closeSheet);
+
+  document.getElementById('ok').addEventListener('click', function(){
+    if (lock) return;
+    var code = document.getElementById('code').value.trim();
+    if (!code) { document.getElementById('msg').textContent = '请输入兑换码'; return; }
+    var ok = false;
+    try { ok = bridge ? bridge.unlock(code) : false; } catch(e){ ok = false; }
+    if (!ok) {
+      document.getElementById('msg').textContent = '暂无该兑换码或已失效';
+      return;
+    }
+    lock = true;
+    document.getElementById('msg').textContent = '';
+    document.getElementById('fade').className = 'fade on';
+    setTimeout(function(){
+      try { bridge.enter(); } catch(e){}
+    }, 320);
+  });
+
+  var diag = document.getElementById('diag');
+  var exists = false;
+  try { exists = bridge ? bridge.hasCrash() : false; } catch(e){ exists = false; }
+  if (exists) {
+    diag.className = 'diag on';
+    diag.addEventListener('click', openTrace);
+  }
+
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+  document.addEventListener('dblclick', function(e){ e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
